@@ -1,7 +1,7 @@
 {
   "name": "@grandlinex/bundle-sqlight",
   "version": "4.0.0-alpha.1",
-  "description": "",
+  "description": "SQLite for the entities of GrandLineX, based on better-sqlite3",
   "type": "module",
   "exports": {
     ".": {
@@ -69,6 +69,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/GrandlineX/bundle-sqlight"
+    "url": "git+https://github.com/GrandlineX/bundle-sqlight.git"
+  },
+  "homepage": "https://www.grandlinex.com/docs/packages/bundle-sqlight/",
+  "bugs": {
+    "url": "https://github.com/GrandlineX/bundle-sqlight/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
