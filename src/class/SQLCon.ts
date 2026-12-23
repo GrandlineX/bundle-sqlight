@@ -106,18 +106,13 @@ export default class SQLCon<
       return false;
     }
     const [, values, params] = objToTable(entity, config, true);
-    try {
-      await this.runScripts({
-        exec: `UPDATE ${this.schemaName}.${config.className}
+    await this.runScripts({
+      exec: `UPDATE ${this.schemaName}.${config.className}
                            SET ${values.join(', ')}
                            WHERE e_id in (${e_id.map(() => '?').join(',')});`,
-        param: [...params, ...e_id],
-      });
-      return true;
-    } catch (e) {
-      this.error(e);
-      return false;
-    }
+      param: [...params, ...e_id],
+    });
+    return true;
   }
 
   async getEntityById<E extends CoreEntity>(

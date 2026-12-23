@@ -2,8 +2,10 @@
 All notable changes to this project will be documented in this file.
 
 ## [4.0.0-alpha.1] - Unreleased
+Contains breaking changes, see [MIGRATION.md](MIGRATION.md).
 ### Changed
 - Breaking: needs exactly `@grandlinex/core` 4.0.0-alpha.1
+- Breaking: `updateObjectBulk` throws an error if the database refuses the change, before it returned `false`
 
 ## [3.0.0] - 2026-08-22
 Contains breaking changes, see [MIGRATION.md](MIGRATION.md).

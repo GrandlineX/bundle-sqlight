@@ -1,6 +1,15 @@
 # Migration
 
-Existing tables stay as they are.
+## From 3.0 to 4.0
+
+Update `@grandlinex/core` to 4.0 as well. The changes of `core` apply as well, see its
+[MIGRATION.md](https://github.com/GrandlineX/core/blob/HEAD/MIGRATION.md).
+
+### `updateObjectBulk` throws an error
+
+If the database refuses the change, for example because of a `unique` column,
+`updateObjectBulk` throws the error, like all other functions. Before, it returned
+`false`.
 
 ## From 2.0 to 3.0
 
