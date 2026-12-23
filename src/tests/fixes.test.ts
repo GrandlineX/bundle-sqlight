@@ -1,7 +1,7 @@
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { expect, test } from 'vitest';
+import { afterAll, expect, test } from 'vitest';
 import {
   Column,
   CoreEntity,
@@ -29,11 +29,17 @@ class Mod extends CoreKernelModule<ICoreKernel<any>, any, null, null, null> {
   }
 }
 
+const temp = mkdtempSync(path.join(tmpdir(), 'glx-sqlite-'));
+
+afterAll(() => {
+  rmSync(temp, { recursive: true, force: true });
+});
+
 async function createTags() {
   const kernel = new TestKernel('TestKernel', 'tkernel', __dirname);
   kernel
     .getConfigStore()
-    .set('GLOBAL_PATH_DB', mkdtempSync(path.join(tmpdir(), 'glx-sqlite-')));
+    .set('GLOBAL_PATH_DB', mkdtempSync(path.join(temp, 'db-')));
   const db = new SQLCon(new Mod('fixes', kernel), '0');
   const tags = db.registerEntity(new Tag());
   await db.start();
