@@ -12,6 +12,7 @@ Contains breaking changes, see [MIGRATION.md](MIGRATION.md).
 - Breaking: `updateObjectBulk` throws an error if the database refuses the change, before it returned `false`
 ### Fixed
 - A start that failed while creating the database no longer leaves an incomplete one behind that the next start takes for complete
+- Security: `order`, `limit` and `offset` of a list are checked. Before, values from a request could inject SQL. Version 3 and older are affected as well
 - `setConfig` and `getConfig` accept values with a quote
 - A search for `null` works for fields with the `dataType` `boolean` and `json`
 

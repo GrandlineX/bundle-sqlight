@@ -20,10 +20,12 @@ afterAll(() => {
   rmSync(temp, { recursive: true, force: true });
 });
 
-TestLib.testTransaction({
+const options: Parameters<typeof TestLib.testTransaction>[0] = {
   kernel,
   create: (mod, version) => new SQLCon(mod, version),
-});
+};
+TestLib.testTransaction(options);
+TestLib.testSQL(options);
 
 test('disconnect waits for a running transaction', async () => {
   const db = new SQLCon(new Mod('close', kernel), '0');
