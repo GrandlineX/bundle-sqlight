@@ -6,9 +6,11 @@ Contains breaking changes, see [MIGRATION.md](MIGRATION.md).
 ### Added
 - `transaction()`: all calls within belong to it, also those of the entities. An error undoes everything
 - Option `prefix`, and the settings `DB_SCHEMA` and `DB_MOVE_TO_PREFIX`
+- `query()` with joins and groups, `db.sql`, and more functions of the entities, see the changelog of `core`
 - Constraints, indexes, types of the database and functions for updates, see the changelog of `core`
 ### Changed
 - Breaking: `boolean` is `true` or `false`, before it was `1` or `0`
+- Breaking: a list sorted by a field without a value has these objects last, with `DESC` first, as in PostgreSQL. Before it was the other way round
 - Breaking: foreign keys are off during an update and checked at its end
 - A whole number that is not exact in JavaScript throws an error when it is read
 - Breaking: needs exactly `@grandlinex/core` 4.0.0-alpha.1

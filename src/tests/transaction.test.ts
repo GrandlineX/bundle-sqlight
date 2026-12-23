@@ -26,6 +26,7 @@ const options: Parameters<typeof TestLib.testTransaction>[0] = {
 };
 TestLib.testTransaction(options);
 TestLib.testSQL(options);
+TestLib.testQuery(options);
 TestLib.testSchema(options);
 
 test('disconnect waits for a running transaction', async () => {

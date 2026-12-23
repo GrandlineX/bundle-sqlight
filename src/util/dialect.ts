@@ -68,6 +68,13 @@ const sqliteDialect: SQLDialect = {
   oneOf: (column, values, add) =>
     `${column} IN (${values.map(add).join(', ')})`,
 
+  sortBy: (column, order, canBeNull) => {
+    if (!canBeNull) {
+      return `${column} ${order}`;
+    }
+    return `${column} ${order} NULLS ${order === 'ASC' ? 'LAST' : 'FIRST'}`;
+  },
+
   range: (limit, offset) => {
     if (offset !== undefined) {
       return `LIMIT ${limit ?? -1} OFFSET ${offset}`;

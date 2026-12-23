@@ -20,6 +20,11 @@ start the app once with `DB_MOVE_TO_PREFIX=true`.
 - Virtual tables, such as those for a full text search, cannot be moved. The start fails
   and names them. Drop them before, and create them again afterwards.
 
+### Objects without a value are sorted last
+
+If a list is sorted by a field that can be `null`, objects without a value come last, and
+first with `DESC`. Before it was the other way round.
+
 ### `updateObjectBulk` throws an error
 
 If the database refuses the change, for example because of a `unique` column,
