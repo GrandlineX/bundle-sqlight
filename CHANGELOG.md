@@ -19,6 +19,7 @@ Contains breaking changes, see [MIGRATION.md](MIGRATION.md).
 - While a transaction runs, all other calls to the same database wait for it
 - Breaking: `updateObjectBulk` throws an error if the database refuses the change, before it returned `false`
 - The README describes installation, use and settings, and links to the new documentation
+- The npm package no longer contains the settings of the build
 ### Fixed
 - A start that failed while creating the database no longer leaves an incomplete one behind that the next start takes for complete
 - Security: `order`, `limit` and `offset` of a list are checked. Before, values from a request could inject SQL. Version 3 and older are affected as well
