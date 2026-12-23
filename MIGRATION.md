@@ -11,12 +11,22 @@ If the database refuses the change, for example because of a `unique` column,
 `updateObjectBulk` throws the error, like all other functions. Before, it returned
 `false`.
 
+### `boolean` is `true` or `false`
+
+Fields with the `dataType` `boolean` were `1` or `0` when they came from the
+database. Change comparisons such as `value === 1`. A `null` was stored as `0`, these
+rows stay `false`.
+
 ### Updates run in a transaction
 
-Database updates and the creation of a new database run in a transaction. SQLite
-ignores `PRAGMA foreign_keys` in a transaction without an error. If an update creates
-a table again and needs this setting, turn the transaction off for it, see the
+Database updates and the creation of a new database run in a transaction, see the
 [MIGRATION.md of core](https://github.com/GrandlineX/core/blob/HEAD/MIGRATION.md).
+
+SQLite can change many things only by creating a table again. The functions of
+`CoreDBUpdate` do that for you. So foreign keys are off during an update: deleting a
+row does not delete the rows that refer to it. At the end the update fails if it left
+rows that refer to a missing one, and everything is undone. `PRAGMA foreign_keys` of
+your own has no effect in an update, remove it.
 
 ### Transactions
 

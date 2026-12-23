@@ -3,6 +3,7 @@ import type { DataType } from '@grandlinex/core';
 export default function resolveDBType(dType: DataType) {
   switch (dType) {
     case 'int':
+    case 'serial':
       return 'INTEGER';
     case 'long':
       return 'BIGINT';

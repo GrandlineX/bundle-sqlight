@@ -1,10 +1,9 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import Path from 'path';
 import {
-  CoreEntity,
   CoreSemaphor,
   CoreSQLCon,
   CoreTransactions,
-  getColumnMeta,
   type ICoreCache,
   type ICoreClient,
   type ICoreKernel,
@@ -15,7 +14,8 @@ import {
   type RawQueryResult,
 } from '@grandlinex/core';
 import Database, { type RunResult } from 'better-sqlite3';
-import { mappingWithDataType, sqliteDialect } from '../util/index.js';
+import { sqliteDialect } from '../util/index.js';
+import SQLiteSchema from './SQLiteSchema.js';
 
 export type DbType = Database.Database;
 
@@ -33,7 +33,9 @@ export default class SQLCon<
 
   printLog: boolean;
 
-  protected readonly dialect = sqliteDialect;
+  readonly dialect = sqliteDialect;
+
+  readonly schemaDriver = new SQLiteSchema(this);
 
   private readonly path: string;
 
@@ -44,6 +46,9 @@ export default class SQLCon<
   private readonly lock = new CoreSemaphor();
 
   private readonly transactions: CoreTransactions<() => void>;
+
+  /** Set while {@link updateTransaction} opens its transaction */
+  private readonly rebuild = new AsyncLocalStorage<boolean>();
 
   constructor(
     module: ICoreKernelModule<any, any, any, any, any>,
@@ -63,13 +68,26 @@ export default class SQLCon<
     this.transactions = new CoreTransactions<() => void>({
       begin: async () => {
         const release = await this.lock.request();
+        let end = release;
         try {
-          this.getOpenDb().exec('BEGIN IMMEDIATE');
+          const db = this.getOpenDb();
+          if (this.rebuild.getStore()) {
+            // Has no effect within a transaction
+            const old = db.pragma('foreign_keys', { simple: true });
+            db.pragma('foreign_keys = OFF');
+            end = () => {
+              if (db.open) {
+                db.pragma(`foreign_keys = ${old}`);
+              }
+              release();
+            };
+          }
+          db.exec('BEGIN IMMEDIATE');
         } catch (e) {
-          release();
+          end();
           throw e;
         }
-        return release;
+        return end;
       },
       commit: async () => {
         this.getOpenDb().exec('COMMIT');
@@ -94,35 +112,6 @@ export default class SQLCon<
 
   protected affectedRows(result: RunResult): number {
     return result.changes;
-  }
-
-  transformEntityKeys<E extends CoreEntity>(entity: E): string {
-    const keys: (keyof E)[] = Object.keys(entity) as (keyof E)[];
-    const out: string[] = [];
-
-    keys.forEach((key) => {
-      const meta = getColumnMeta(entity, key);
-      if (key === 'e_id') {
-        out.push(`e_id TEXT PRIMARY KEY`);
-      } else if (meta?.dataType) {
-        mappingWithDataType(meta, out, key);
-      } else {
-        const type = typeof entity[key];
-        switch (type) {
-          case 'bigint':
-          case 'number':
-            out.push(`${String(key)} INTEGER NOT NULL`);
-            break;
-          case 'string':
-            out.push(`${String(key)} TEXT NOT NULL`);
-            break;
-          default:
-            throw Error('TypeNotSupported');
-        }
-      }
-    });
-
-    return out.join(',\n');
   }
 
   async connect(): Promise<boolean> {
@@ -182,11 +171,52 @@ export default class SQLCon<
       };
     }
     return {
-      rows: await this.exclusive((db) =>
-        db.prepare<unknown[], E>(query.exec).all(query.param),
-      ),
+      rows: await this.exclusive((db) => {
+        const statement = db.prepare<unknown[], E>(query.exec);
+        if (statement.reader) {
+          return statement.all(query.param);
+        }
+        statement.run(query.param);
+        return [];
+      }),
       meta: null,
     };
+  }
+
+  /**
+   * SQLite changes many things only by building a table again. With foreign keys,
+   * deleting the old one would also delete the rows of other tables that refer to it
+   * with `cascade`. So they are off during an update and checked before it is saved.
+   */
+  async updateTransaction<E>(fn: () => Promise<E>): Promise<E> {
+    if (this.isInTransaction()) {
+      return this.transaction(fn);
+    }
+    return this.rebuild.run(true, () =>
+      this.transaction(async () => {
+        const before = await this.countBrokenKeys();
+        const result = await fn();
+        const broken = [...(await this.countBrokenKeys())].filter(
+          ([key, count]) => count > (before.get(key) ?? 0),
+        );
+        if (broken.length > 0) {
+          throw this.lError(
+            `Rows refer to others that do not exist: ${broken.map(([key]) => key).join(', ')}`,
+          );
+        }
+        return result;
+      }),
+    );
+  }
+
+  private async countBrokenKeys(): Promise<Map<string, number>> {
+    const { rows } = await this.queryScript<{ name: string; count: number }>({
+      exec: `SELECT "table" || ' -> ' || parent AS name, COUNT(*) AS count
+             FROM pragma_foreign_key_check
+             GROUP BY 1;`,
+      param: [],
+    });
+    return new Map(rows.map(({ name, count }) => [name, count]));
   }
 
   async disconnect(): Promise<boolean> {
