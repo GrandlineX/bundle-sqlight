@@ -1,11 +1,9 @@
 import Path from 'path';
 import {
-  type ConfigType,
-  CoreDBCon,
   CoreEntity,
-  type EntityConfig,
-  type EProperties,
-  type EUpDateProperties,
+  CoreSemaphor,
+  CoreSQLCon,
+  CoreTransactions,
   getColumnMeta,
   type ICoreCache,
   type ICoreClient,
@@ -13,20 +11,11 @@ import {
   type ICoreKernelModule,
   type ICorePresenter,
   type IDataBase,
-  type IEntity,
-  type QueryInterface,
   type RawQuery,
-  type QInterfaceSearch,
   type RawQueryResult,
 } from '@grandlinex/core';
 import Database, { type RunResult } from 'better-sqlite3';
-import {
-  buildSearchQ,
-  mappingWithDataType,
-  objToTable,
-  rowToObj,
-  tableToObj,
-} from '../util/index.js';
+import { mappingWithDataType, sqliteDialect } from '../util/index.js';
 
 export type DbType = Database.Database;
 
@@ -37,14 +26,24 @@ export default class SQLCon<
     C extends ICoreCache | null = any,
     X extends ICorePresenter<any> | null = any,
   >
-  extends CoreDBCon<DbType, RunResult, null, K, T, P, C, X>
+  extends CoreSQLCon<DbType, RunResult, null, K, T, P, C, X>
   implements IDataBase<DbType, RunResult, null, K, T, P, C, X>
 {
   db: DbType | null;
 
   printLog: boolean;
 
+  protected readonly dialect = sqliteDialect;
+
   private readonly path: string;
+
+  /**
+   * There is only one connection. While a transaction runs on it, all other calls
+   * wait, otherwise they would become a part of it.
+   */
+  private readonly lock = new CoreSemaphor();
+
+  private readonly transactions: CoreTransactions<() => void>;
 
   constructor(
     module: ICoreKernelModule<any, any, any, any, any>,
@@ -61,214 +60,40 @@ export default class SQLCon<
     this.path = Path.join(path, `${module.getName()}.db`);
     this.db = null;
     this.printLog = printLog;
-  }
-
-  async createEntity<E extends CoreEntity>(
-    config: EntityConfig<E>,
-    entity: EProperties<E>,
-  ): Promise<E> {
-    const [keys, values, params] = objToTable(entity, config);
-    const query: RawQuery = {
-      exec: `INSERT INTO ${this.schemaName}.${config.className}(${keys.join(
-        ', ',
-      )})
-                   VALUES (${values.join(', ')})`,
-      param: params,
-    };
-    const [res] = await this.runScripts(query);
-    if (res.changes !== 1) {
-      throw this.lError('Cant Create entity');
-    }
-    return entity as E;
-  }
-
-  async updateEntity<E extends CoreEntity>(
-    config: EntityConfig<E>,
-    e_id: string,
-    entity: EUpDateProperties<E>,
-  ): Promise<boolean> {
-    const [, values, params] = objToTable(entity, config, true);
-    const [result] = await this.runScripts({
-      exec: `UPDATE ${this.schemaName}.${config.className}
-                           SET ${values.join(', ')}
-                           WHERE e_id = ?;`,
-      param: [...params, e_id],
+    this.transactions = new CoreTransactions<() => void>({
+      begin: async () => {
+        const release = await this.lock.request();
+        try {
+          this.getOpenDb().exec('BEGIN IMMEDIATE');
+        } catch (e) {
+          release();
+          throw e;
+        }
+        return release;
+      },
+      commit: async () => {
+        this.getOpenDb().exec('COMMIT');
+      },
+      rollback: async () => {
+        // SQLite ends the transaction itself after some errors, such as a full disk
+        if (this.getOpenDb().inTransaction) {
+          this.getOpenDb().exec('ROLLBACK');
+        }
+      },
+      execute: async (_, sql) => {
+        this.getOpenDb().exec(sql);
+      },
+      end: async (release) => release(),
+      onError: (message, error) => this.error(message, error),
     });
-    return result.changes === 1;
   }
 
-  async updateBulkEntity<E extends IEntity>(
-    config: EntityConfig<E>,
-    e_id: string[],
-    entity: EUpDateProperties<E>,
-  ): Promise<boolean> {
-    if (e_id.length === 0) {
-      return false;
-    }
-    const [, values, params] = objToTable(entity, config, true);
-    await this.runScripts({
-      exec: `UPDATE ${this.schemaName}.${config.className}
-                           SET ${values.join(', ')}
-                           WHERE e_id in (${e_id.map(() => '?').join(',')});`,
-      param: [...params, ...e_id],
-    });
-    return true;
+  protected getTransactions(): CoreTransactions<() => void> {
+    return this.transactions;
   }
 
-  async getEntityById<E extends CoreEntity>(
-    config: EntityConfig<E>,
-    id: string,
-  ): Promise<E | null> {
-    const query = this.db?.prepare(
-      `SELECT *
-             FROM ${this.schemaName}.${config.className}
-             WHERE e_id = ?;`,
-    );
-
-    const res = query?.get([id]);
-    if (res) {
-      return rowToObj<E>(config, res);
-    }
-    return null;
-  }
-
-  async getEntityBulkById<E extends CoreEntity>(
-    config: EntityConfig<E>,
-    e_id: string[],
-  ): Promise<E[]> {
-    if (e_id.length === 0) {
-      return [];
-    }
-    const query = this.db?.prepare(
-      `SELECT *
-             FROM ${this.schemaName}.${config.className}
-             WHERE e_id in (${e_id.map(() => '?').join(',')});`,
-    );
-
-    const res = query?.all(e_id);
-    if (res) {
-      return tableToObj<E>(config, res);
-    }
-    return [];
-  }
-
-  async findEntity<E extends CoreEntity>(
-    config: EntityConfig<E>,
-    search: QInterfaceSearch<E>,
-  ): Promise<E | null> {
-    let searchQ = '';
-    const param: any[] = [];
-
-    searchQ = buildSearchQ<E>(config, search, param, searchQ);
-
-    const query = this.db?.prepare(
-      `SELECT *
-             FROM ${this.schemaName}.${config.className} ${searchQ};`,
-    );
-
-    const res = query?.get(param);
-    if (res) {
-      return rowToObj<E>(config, res);
-    }
-    return null;
-  }
-
-  async countEntity<E extends IEntity>(
-    config: EntityConfig<E>,
-    search: QInterfaceSearch<E>,
-  ): Promise<number> {
-    let searchQ = '';
-    const param: any[] = [];
-    if (search) {
-      searchQ = buildSearchQ<E>(config, search, param, searchQ);
-    }
-    const query = this.db?.prepare(
-      `SELECT COUNT(*) as count
-             FROM ${this.schemaName}.${config.className}
-             ${searchQ};`,
-    );
-    const res = query?.get(param) as any;
-    return res?.count ?? 0;
-  }
-
-  async deleteEntityById(className: string, id: string): Promise<boolean> {
-    const query = this.db?.prepare(
-      `DELETE
-             FROM ${this.schemaName}.${className}
-             WHERE e_id = ?;`,
-    );
-    return query?.run([id]).changes === 1;
-  }
-
-  async deleteEntityBulkById(
-    className: string,
-    e_id: string[],
-  ): Promise<boolean> {
-    if (e_id.length === 0) {
-      return false;
-    }
-    const query = this.db?.prepare(
-      `DELETE
-             FROM ${this.schemaName}.${className}
-             WHERE e_id in (${e_id.map(() => '?').join(',')});`,
-    );
-    return (query?.run([...e_id]).changes ?? 0) === e_id.length;
-  }
-
-  async getEntityList<E extends CoreEntity>(
-    q: QueryInterface<E>,
-  ): Promise<E[]> {
-    const { limit, search, config, order, offset } = q;
-    if (limit === 0) {
-      return [];
-    }
-    let searchQ = '';
-    const orderBy: string[] = [];
-    let orderByQ = '';
-    let or = '';
-    if (limit !== undefined && offset !== undefined) {
-      or = `LIMIT ${limit} OFFSET ${offset}`;
-    } else if (limit !== undefined) {
-      or = `LIMIT ${limit}`;
-    } else if (offset !== undefined) {
-      or = `LIMIT -1 OFFSET ${offset}`;
-    }
-    const param: any[] = [];
-    if (search) {
-      searchQ = buildSearchQ<E>(config, search, param, searchQ);
-    }
-    if (order && order.length > 0) {
-      order.forEach((val) => {
-        orderBy.push(`${String(val.key)} ${val.order}`);
-      });
-      orderByQ = `ORDER BY ${orderBy.join(',\n')}`;
-    }
-
-    const query = this.db?.prepare(`SELECT *
-             FROM ${this.schemaName}.${config.className}
-             ${searchQ}
-             ${orderByQ}
-             ${or};`);
-
-    const res = query?.all(param);
-    if (res) {
-      return tableToObj<E>(config, res);
-    }
-    return [];
-  }
-
-  async initEntity<E extends CoreEntity>(
-    className: string,
-    entity: E,
-  ): Promise<boolean> {
-    await this.runScripts({
-      exec: `CREATE TABLE ${this.schemaName}.${className}
-                (
-                    ${this.transformEntityKeys<E>(entity)}
-                );`,
-      param: [],
-    });
-    return true;
+  protected affectedRows(result: RunResult): number {
+    return result.changes;
   }
 
   transformEntityKeys<E extends CoreEntity>(entity: E): string {
@@ -300,23 +125,6 @@ export default class SQLCon<
     return out.join(',\n');
   }
 
-  async removeConfig(key: string): Promise<void> {
-    try {
-      await this.runScripts({
-        exec: `DELETE
-                           FROM ${this.schemaName}.config
-                           WHERE c_key = ?;`,
-        param: [key],
-      });
-    } catch (e) {
-      this.error(e);
-    }
-  }
-
-  async initNewDB(): Promise<void> {
-    this.debug('no init ');
-  }
-
   async connect(): Promise<boolean> {
     try {
       this.db = new Database(this.path, {
@@ -331,94 +139,38 @@ export default class SQLCon<
       return false;
     }
     this.setConnected();
-    try {
-      const query = this.db.prepare(
-        `SELECT *
-                 FROM ${this.schemaName}.config;`,
-      );
-      const result = query.all() as any[];
-      const version = result.find((el) => {
-        return el.c_key === 'dbversion';
-      });
-      return !!version;
-    } catch (e) {
-      this.warn(e);
-      this.log('Create new Database');
-
-      await this.runScripts(
-        {
-          exec: `CREATE TABLE ${this.schemaName}.config
-                           (
-                               c_key   text not null,
-                               c_value text,
-                               PRIMARY KEY (c_key)
-                           );`,
-          param: [],
-        },
-        {
-          exec: `INSERT INTO ${this.schemaName}.config (c_key, c_value)
-                           VALUES ('dbversion', '${this.dbVersion}');`,
-          param: [],
-        },
-      );
-      this.setNew(true);
-      return true;
-    }
+    const config = this.db
+      .prepare(
+        `SELECT name
+         FROM ${this.schemaName}.sqlite_master
+         WHERE type = 'table' AND name = 'config';`,
+      )
+      .get();
+    this.setNew(!config);
+    return !config || this.configExist('dbversion');
   }
 
+  protected async createStructure(): Promise<void> {
+    this.log('Create new Database');
+    await super.createStructure();
+  }
+
+  /**
+   * The raw connection. While a {@link transaction} runs, its queries are a part of
+   * that transaction, even if they are called from somewhere else.
+   */
   getRawDBObject(): DbType | null {
     return this.db;
   }
 
-  async configExist(key: string): Promise<boolean> {
-    const query = this.db?.prepare(
-      `SELECT *
-             FROM ${this.schemaName}.config
-             WHERE c_key = '${key}'`,
-    );
-    const exist = query?.get() as any;
-    return !!exist && exist.c_key !== undefined && exist.c_value !== undefined;
-  }
-
-  async setConfig(key: string, value: string): Promise<boolean> {
-    const query = this.db?.prepare(
-      `REPLACE INTO
-            ${this.schemaName}
-            .
-            config
-            (
-            c_key,
-            c_value
-            )
-            VALUES ('${key}', '${value}');`,
-    );
-    if (query === undefined) {
-      return false;
-    }
-    query.run();
-    return true;
-  }
-
-  async getConfig(key: string): Promise<ConfigType> {
-    const query = this.db?.prepare(
-      `SELECT *
-             FROM ${this.schemaName}.config
-             WHERE c_key = '${key}'`,
-    );
-    return query?.get() as any;
-  }
-
+  /**
+   * Runs the queries one after another. If one fails, the queries after it do not
+   * run. Those before it stay, unless they run in a {@link transaction}.
+   */
   async runScripts(...list: RawQuery[]): Promise<RunResult[]> {
-    const result: RunResult[] = [];
-    list.forEach((el) => {
-      const prep = this.db?.prepare(el.exec);
-
-      const res = prep?.run(el.param);
-      if (res) {
-        result.push(res);
-      }
-    });
-    return result;
+    return this.exclusive((db) =>
+      list.map(({ exec, param }) => db.prepare(exec).run(param)),
+    );
   }
 
   async queryScript<E>(query: RawQuery): Promise<RawQueryResult<E, null>> {
@@ -429,15 +181,40 @@ export default class SQLCon<
         meta: null,
       };
     }
-    const prep = this.db!.prepare<unknown[], E>(query.exec);
     return {
-      rows: prep!.all(query.param),
+      rows: await this.exclusive((db) =>
+        db.prepare<unknown[], E>(query.exec).all(query.param),
+      ),
       meta: null,
     };
   }
 
   async disconnect(): Promise<boolean> {
-    this.db?.close();
+    if (this.db) {
+      await this.exclusive((db) => db.close());
+      this.db = null;
+    }
     return true;
+  }
+
+  private getOpenDb(): DbType {
+    if (!this.db) {
+      throw this.lError('Not connected to the database');
+    }
+    return this.db;
+  }
+
+  private async exclusive<E>(fn: (db: DbType) => E): Promise<E> {
+    return this.transactions.statement(
+      async () => fn(this.getOpenDb()),
+      async () => {
+        const release = await this.lock.request();
+        try {
+          return fn(this.getOpenDb());
+        } finally {
+          release();
+        }
+      },
+    );
   }
 }

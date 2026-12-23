@@ -3,9 +3,17 @@ All notable changes to this project will be documented in this file.
 
 ## [4.0.0-alpha.1] - Unreleased
 Contains breaking changes, see [MIGRATION.md](MIGRATION.md).
+### Added
+- `transaction()`: all calls within belong to it, also those of the entities. An error undoes everything
 ### Changed
 - Breaking: needs exactly `@grandlinex/core` 4.0.0-alpha.1
+- Breaking: database updates and the creation of a new database run in a transaction
+- While a transaction runs, all other calls to the same database wait for it
 - Breaking: `updateObjectBulk` throws an error if the database refuses the change, before it returned `false`
+### Fixed
+- A start that failed while creating the database no longer leaves an incomplete one behind that the next start takes for complete
+- `setConfig` and `getConfig` accept values with a quote
+- A search for `null` works for fields with the `dataType` `boolean` and `json`
 
 ## [3.0.0] - 2026-08-22
 Contains breaking changes, see [MIGRATION.md](MIGRATION.md).

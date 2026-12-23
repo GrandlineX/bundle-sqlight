@@ -23,6 +23,19 @@ class Tag extends CoreEntity {
   }
 }
 
+@Entity('Flag')
+class Flag extends CoreEntity {
+  @Column({ dataType: 'boolean', canBeNull: true })
+  active: boolean | null = null;
+
+  @Column({ dataType: 'json', canBeNull: true })
+  data: any = null;
+
+  constructor() {
+    super();
+  }
+}
+
 class Mod extends CoreKernelModule<ICoreKernel<any>, any, null, null, null> {
   async initModule(): Promise<void> {
     this.debug('init');
@@ -63,5 +76,60 @@ test('search with an empty list', async () => {
     tags.count({ name: { mode, value: [] } });
   expect(await count('in')).toBe(0);
   expect(await count('notIn')).toBe(1);
+  await db.disconnect();
+});
+
+test('a start that failed halfway is repeated from the beginning', async () => {
+  const kernel = new TestKernel('TestKernel', 'tkernel', __dirname);
+  kernel
+    .getConfigStore()
+    .set('GLOBAL_PATH_DB', mkdtempSync(path.join(temp, 'db-')));
+  let fail = true;
+  class HalfDb extends SQLCon {
+    async initNewDB(): Promise<void> {
+      if (fail) {
+        throw new Error('init failed');
+      }
+      await this.setConfig('ready', 'yes');
+    }
+  }
+  const create = () => {
+    const db = new HalfDb(new Mod('half', kernel), '0');
+    return { db, tags: db.registerEntity(new Tag()) };
+  };
+  const first = create();
+  await expect(first.db.start()).rejects.toThrow('init failed');
+  await first.db.disconnect();
+
+  fail = false;
+  const { db, tags } = create();
+  await db.start();
+  expect((await db.getConfig('ready'))?.c_value).toBe('yes');
+  expect(await tags.count()).toBe(0);
+  await db.disconnect();
+});
+
+test('a value with a quote can be stored in the config', async () => {
+  const { db } = await createTags();
+  await db.setConfig("o'neil", "it's");
+  expect((await db.getConfig("o'neil"))?.c_value).toBe("it's");
+  await db.disconnect();
+});
+
+test('a search for null finds empty fields', async () => {
+  const kernel = new TestKernel('TestKernel', 'tkernel', __dirname);
+  kernel
+    .getConfigStore()
+    .set('GLOBAL_PATH_DB', mkdtempSync(path.join(temp, 'db-')));
+  const db = new SQLCon(new Mod('flags', kernel), '0');
+  const flags = db.registerEntity(new Flag());
+  await db.start();
+  await db.runScripts({
+    exec: `INSERT INTO main.flag (e_id, active, data) VALUES ('1', NULL, NULL), ('2', 1, '{}');`,
+    param: [],
+  });
+  expect(await flags.count({ active: null })).toBe(1);
+  expect(await flags.count({ data: null })).toBe(1);
+  expect(await flags.count({ data: { mode: 'not', value: null } })).toBe(1);
   await db.disconnect();
 });
