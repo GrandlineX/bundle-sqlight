@@ -5,12 +5,14 @@ All notable changes to this project will be documented in this file.
 Contains breaking changes, see [MIGRATION.md](MIGRATION.md).
 ### Added
 - `transaction()`: all calls within belong to it, also those of the entities. An error undoes everything
+- Option `prefix`, and the settings `DB_SCHEMA` and `DB_MOVE_TO_PREFIX`
 - Constraints, indexes, types of the database and functions for updates, see the changelog of `core`
 ### Changed
 - Breaking: `boolean` is `true` or `false`, before it was `1` or `0`
 - Breaking: foreign keys are off during an update and checked at its end
 - A whole number that is not exact in JavaScript throws an error when it is read
 - Breaking: needs exactly `@grandlinex/core` 4.0.0-alpha.1
+- Breaking: all modules share one file with the name of the `appCode`, the tables start with the name of their module. Files of version 3 have to be moved once, see MIGRATION.md
 - Breaking: database updates and the creation of a new database run in a transaction
 - While a transaction runs, all other calls to the same database wait for it
 - Breaking: `updateObjectBulk` throws an error if the database refuses the change, before it returned `false`
@@ -20,6 +22,7 @@ Contains breaking changes, see [MIGRATION.md](MIGRATION.md).
 - `setConfig` and `getConfig` accept values with a quote
 - `null` in a field with the `dataType` `boolean` or `json` is stored as `null`, before as `0` or as text
 - The `dataType` `serial` works, before the table could not be created
+- A new database no longer logs the warning `no such table: main.config`
 - `queryScript` accepts queries that return no rows
 - A search for `null` works for fields with the `dataType` `boolean` and `json`
 ### Removed

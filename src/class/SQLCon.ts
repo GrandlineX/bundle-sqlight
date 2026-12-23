@@ -1,9 +1,7 @@
-import { AsyncLocalStorage } from 'node:async_hooks';
 import Path from 'path';
 import {
-  CoreSemaphor,
   CoreSQLCon,
-  CoreTransactions,
+  type CoreTransactions,
   type ICoreCache,
   type ICoreClient,
   type ICoreKernel,
@@ -12,13 +10,20 @@ import {
   type IDataBase,
   type RawQuery,
   type RawQueryResult,
+  type SQLOptions,
 } from '@grandlinex/core';
-import Database, { type RunResult } from 'better-sqlite3';
+import type { Database, RunResult } from 'better-sqlite3';
 import { sqliteDialect } from '../util/index.js';
+import SQLiteFile from './SQLiteFile.js';
+import { isOldFile, keepOldFile, moveFile } from './SQLiteMove.js';
 import SQLiteSchema from './SQLiteSchema.js';
 
-export type DbType = Database.Database;
+export type DbType = Database;
 
+/**
+ * Connection to SQLite. All modules of a kernel share one file in `GLOBAL_PATH_DB`. It
+ * has the name of the `appCode`, or of the setting `DB_SCHEMA`.
+ */
 export default class SQLCon<
     K extends ICoreKernel<any> = ICoreKernel<any>,
     T extends IDataBase<any, any> | null = any,
@@ -37,77 +42,37 @@ export default class SQLCon<
 
   readonly schemaDriver = new SQLiteSchema(this);
 
-  private readonly path: string;
+  private readonly folder: string;
+
+  /** Name of the file */
+  private readonly fileName: string;
+
+  private file: SQLiteFile | null = null;
 
   /**
-   * There is only one connection. While a transaction runs on it, all other calls
-   * wait, otherwise they would become a part of it.
+   * @param options settings, or `true` to log every query
    */
-  private readonly lock = new CoreSemaphor();
-
-  private readonly transactions: CoreTransactions<() => void>;
-
-  /** Set while {@link updateTransaction} opens its transaction */
-  private readonly rebuild = new AsyncLocalStorage<boolean>();
-
   constructor(
     module: ICoreKernelModule<any, any, any, any, any>,
     dbversion: string,
-    printLog = false,
+    options: boolean | SQLOptions = {},
   ) {
-    super(dbversion, 'main', module);
-    const store = module.getKernel().getConfigStore();
-    const path = store.get('GLOBAL_PATH_DB');
-    if (!path) {
+    const settings =
+      typeof options === 'boolean' ? { printLog: options } : options;
+    super(dbversion, module, settings, 'main');
+    this.fileName = CoreSQLCon.getSchemaName(module);
+    const folder = module.getKernel().getConfigStore().get('GLOBAL_PATH_DB');
+    if (!folder) {
       this.error('Cant get db path from store');
       throw new Error('Cant get db path from store');
     }
-    this.path = Path.join(path, `${module.getName()}.db`);
+    this.folder = folder;
     this.db = null;
-    this.printLog = printLog;
-    this.transactions = new CoreTransactions<() => void>({
-      begin: async () => {
-        const release = await this.lock.request();
-        let end = release;
-        try {
-          const db = this.getOpenDb();
-          if (this.rebuild.getStore()) {
-            // Has no effect within a transaction
-            const old = db.pragma('foreign_keys', { simple: true });
-            db.pragma('foreign_keys = OFF');
-            end = () => {
-              if (db.open) {
-                db.pragma(`foreign_keys = ${old}`);
-              }
-              release();
-            };
-          }
-          db.exec('BEGIN IMMEDIATE');
-        } catch (e) {
-          end();
-          throw e;
-        }
-        return end;
-      },
-      commit: async () => {
-        this.getOpenDb().exec('COMMIT');
-      },
-      rollback: async () => {
-        // SQLite ends the transaction itself after some errors, such as a full disk
-        if (this.getOpenDb().inTransaction) {
-          this.getOpenDb().exec('ROLLBACK');
-        }
-      },
-      execute: async (_, sql) => {
-        this.getOpenDb().exec(sql);
-      },
-      end: async (release) => release(),
-      onError: (message, error) => this.error(message, error),
-    });
+    this.printLog = settings.printLog ?? false;
   }
 
   protected getTransactions(): CoreTransactions<() => void> {
-    return this.transactions;
+    return this.getFile().transactions;
   }
 
   protected affectedRows(result: RunResult): number {
@@ -115,28 +80,53 @@ export default class SQLCon<
   }
 
   async connect(): Promise<boolean> {
+    const path = this.getPath(this.fileName);
+    if (!SQLiteFile.isOpen(this, path) && isOldFile(path)) {
+      // A module had the name of the app
+      if (!this.canMove()) {
+        throw this.moveError(path);
+      }
+      const target = this.getPath(`${this.fileName}.v3`);
+      this.log(`Rename ${path} to ${target}`);
+      keepOldFile(path, target);
+    }
     try {
-      this.db = new Database(this.path, {
-        verbose: (message, additionalArgs) => {
-          if (this.printLog) {
-            this.verbose(message, additionalArgs);
-          }
-        },
-      });
+      this.file = SQLiteFile.open(this, path);
+      this.db = this.file.db;
     } catch (e) {
       this.error(e);
       return false;
     }
+    try {
+      await this.prepareTables();
+    } catch (e) {
+      await this.disconnect();
+      throw e;
+    }
     this.setConnected();
-    const config = this.db
-      .prepare(
-        `SELECT name
-         FROM ${this.schemaName}.sqlite_master
-         WHERE type = 'table' AND name = 'config';`,
-      )
-      .get();
-    this.setNew(!config);
-    return !config || this.configExist('dbversion');
+    return true;
+  }
+
+  private getPath(name: string): string {
+    return Path.join(this.folder, `${name}.db`);
+  }
+
+  /** In version 3 every module had a file of its own */
+  protected async findOldTables(): Promise<string | null> {
+    const name = this.getModule().getName();
+    // Without a difference between upper and lower case, both can be the same file
+    const isSame = name.toLowerCase() === this.fileName;
+    const path = this.getPath(isSame ? `${this.fileName}.v3` : name);
+    return isOldFile(path) ? path : null;
+  }
+
+  protected async moveOldTables(): Promise<void> {
+    const path = await this.findOldTables();
+    if (path) {
+      await this.getFile().exclusive((db) =>
+        moveFile(db, path, this.prefix, (message) => this.log(message)),
+      );
+    }
   }
 
   protected async createStructure(): Promise<void> {
@@ -157,8 +147,11 @@ export default class SQLCon<
    * run. Those before it stay, unless they run in a {@link transaction}.
    */
   async runScripts(...list: RawQuery[]): Promise<RunResult[]> {
-    return this.exclusive((db) =>
-      list.map(({ exec, param }) => db.prepare(exec).run(param)),
+    return this.getFile().exclusive((db) =>
+      list.map((query) => {
+        this.print(query);
+        return db.prepare(query.exec).run(query.param);
+      }),
     );
   }
 
@@ -171,7 +164,8 @@ export default class SQLCon<
       };
     }
     return {
-      rows: await this.exclusive((db) => {
+      rows: await this.getFile().exclusive((db) => {
+        this.print(query);
         const statement = db.prepare<unknown[], E>(query.exec);
         if (statement.reader) {
           return statement.all(query.param);
@@ -192,7 +186,7 @@ export default class SQLCon<
     if (this.isInTransaction()) {
       return this.transaction(fn);
     }
-    return this.rebuild.run(true, () =>
+    return this.getFile().rebuild.run(true, () =>
       this.transaction(async () => {
         const before = await this.countBrokenKeys();
         const result = await fn();
@@ -219,32 +213,30 @@ export default class SQLCon<
     return new Map(rows.map(({ name, count }) => [name, count]));
   }
 
+  /**
+   * The file is closed as soon as no module of the kernel uses it any more
+   */
   async disconnect(): Promise<boolean> {
-    if (this.db) {
-      await this.exclusive((db) => db.close());
+    const { file } = this;
+    this.unregister();
+    if (file) {
+      await file.release(this);
+      this.file = null;
       this.db = null;
     }
     return true;
   }
 
-  private getOpenDb(): DbType {
-    if (!this.db) {
+  private getFile(): SQLiteFile {
+    if (!this.file) {
       throw this.lError('Not connected to the database');
     }
-    return this.db;
+    return this.file;
   }
 
-  private async exclusive<E>(fn: (db: DbType) => E): Promise<E> {
-    return this.transactions.statement(
-      async () => fn(this.getOpenDb()),
-      async () => {
-        const release = await this.lock.request();
-        try {
-          return fn(this.getOpenDb());
-        } finally {
-          release();
-        }
-      },
-    );
+  private print({ exec, param }: RawQuery): void {
+    if (this.printLog) {
+      this.verbose(exec, param);
+    }
   }
 }

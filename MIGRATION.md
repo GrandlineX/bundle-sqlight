@@ -5,6 +5,21 @@
 Update `@grandlinex/core` to 4.0 as well. The changes of `core` apply as well, see its
 [MIGRATION.md](https://github.com/GrandlineX/core/blob/HEAD/MIGRATION.md).
 
+### One schema for all modules
+
+In version 3 every module had a schema of its own, in SQLite a file. Now all modules of
+an app share one, and the names of their tables start with the name of the module:
+`task_card` in `shop.db` instead of `card` in `task.db`. Follow the steps in the
+[MIGRATION.md of core](https://github.com/GrandlineX/core/blob/HEAD/MIGRATION.md) and
+start the app once with `DB_MOVE_TO_PREFIX=true`.
+
+- The tables are copied. The old files stay as a backup, delete them later yourself.
+- If a module has the name of the app, its old file is renamed first, for example from
+  `shop.db` to `shop.v3.db`.
+- There has to be enough space for a second and, for a moment, a third copy of a file.
+- Virtual tables, such as those for a full text search, cannot be moved. The start fails
+  and names them. Drop them before, and create them again afterwards.
+
 ### `updateObjectBulk` throws an error
 
 If the database refuses the change, for example because of a `unique` column,
@@ -31,8 +46,8 @@ your own has no effect in an update, remove it.
 ### Transactions
 
 SQLite has a single connection. While a `transaction()` runs, all other calls to the
-same database wait, so keep it short. Every module has a database file of its own, so
-a transaction covers one module.
+same database wait, so keep it short. All modules share the file, so a transaction can
+cover several of them, and one module also waits for the transaction of another.
 
 `getRawDBObject()` returns that same connection. While a transaction runs, its
 queries become a part of it.

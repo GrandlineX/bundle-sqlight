@@ -125,7 +125,7 @@ test('a search for null finds empty fields', async () => {
   const flags = db.registerEntity(new Flag());
   await db.start();
   await db.runScripts({
-    exec: `INSERT INTO main.flag (e_id, active, data) VALUES ('1', NULL, NULL), ('2', 1, '{}');`,
+    exec: `INSERT INTO main.flags_flag (e_id, active, data) VALUES ('1', NULL, NULL), ('2', 1, '{}');`,
     param: [],
   });
   expect(await flags.count({ active: null })).toBe(1);
