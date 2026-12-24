@@ -1,11 +1,7 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
-### Changed
-- The npm package no longer contains `CHANGELOG.md` and `MIGRATION.md`, both files are in the repository
-
-## [4.0.0-alpha.1] - Unreleased
+## [4.0.0] - 2026-12-24
 Contains breaking changes, see [MIGRATION.md](MIGRATION.md).
 ### Added
 - `transaction()`: all calls within belong to it, also those of the entities. An error undoes everything
@@ -17,13 +13,14 @@ Contains breaking changes, see [MIGRATION.md](MIGRATION.md).
 - Breaking: a list sorted by a field without a value has these objects last, with `DESC` first, as in PostgreSQL. Before it was the other way round
 - Breaking: foreign keys are off during an update and checked at its end
 - A whole number that is not exact in JavaScript throws an error when it is read
-- Breaking: needs exactly `@grandlinex/core` 4.0.0-alpha.1
+- Breaking: needs `@grandlinex/core` 4.0, any patch version
 - Breaking: all modules share one file with the name of the `appCode`, the tables start with the name of their module. Files of version 3 have to be moved once, see MIGRATION.md
 - Breaking: database updates and the creation of a new database run in a transaction
 - While a transaction runs, all other calls to the same database wait for it
 - Breaking: `updateObjectBulk` throws an error if the database refuses the change, before it returned `false`
 - The README describes installation, use and settings, and links to the new documentation
 - The npm package no longer contains the settings of the build
+- The npm package no longer contains `CHANGELOG.md` and `MIGRATION.md`, both files are in the repository
 ### Fixed
 - A start that failed while creating the database no longer leaves an incomplete one behind that the next start takes for complete
 - Security: `order`, `limit` and `offset` of a list are checked. Before, values from a request could inject SQL. Version 3 and older are affected as well
