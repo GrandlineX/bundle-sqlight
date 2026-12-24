@@ -1,0 +1,1334 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="321" failures="0" errors="0" time="7.722798545">
+    <testsuite name="src/tests/core.test.ts" timestamp="2026-12-24T01:32:11.074Z" hostname="runnervmee2he" tests="221" failures="0" errors="0" skipped="0" time="5.62329792">
+        <testcase classname="src/tests/core.test.ts" name="start &gt; Clean start &gt; preload" time="0.001849055">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="start &gt; Clean start &gt; start kernel" time="1.016922114">
+            <system-out>
+[32m[I][2026-12-24 01:32:05](kernel) Starting Kernel[0m
+[32m[I][2026-12-24 01:32:05](kernel) ⊢ Code:           tkernel[0m
+[32m[I][2026-12-24 01:32:05](kernel) ⊢ Version:        4.0.0[0m
+[32m[I][2026-12-24 01:32:05](kernel) ⊢ Mode:           Prod[0m
+[32m[I][2026-12-24 01:32:05](kernel) ⊢ Mod count:      2[0m
+[32m[I][2026-12-24 01:32:05](kernel) ⊢ Action count:   1[0m
+[32m[I][2026-12-24 01:32:05](kernel) ⊢ Service count:  2[0m
+[32m[I][2026-12-24 01:32:05](kernel) ⊢ Log level:      0[0m
+[35m[D][2026-12-24 01:32:05](kernel) Run startup script[0m
+[35m[D][2026-12-24 01:32:05](kernel) Global folder for GLOBAL_FOLDER_DEV @/home/runner/work/bundle-sqlight/bundle-sqlight/data/config/TestKernel/dev created[0m
+[35m[D][2026-12-24 01:32:05](kernel) Global folder for GLOBAL_FOLDER_RES @/home/runner/work/bundle-sqlight/bundle-sqlight/res created[0m
+[35m[D][2026-12-24 01:32:05](kernel) Global folder for GLOBAL_FOLDER_RES_IMAGE @/home/runner/work/bundle-sqlight/bundle-sqlight/res/image created[0m
+[34m[V][2026-12-24 01:32:05](kernel) pre[0m
+
+[32m[I][2026-12-24 01:32:05](kernel) Startup script complete[0m
+[35m[D][2026-12-24 01:32:05](kernel) Run launcher[0m
+
+[34m[V][2026-12-24 01:32:05](kernel) core-load[0m
+
+[35m[D][2026-12-24 01:32:05](dbcore) no structure[0m
+
+[35m[D][2026-12-24 01:32:05](cache-inMemCache-core) Init cache:cache-inMemCache-core[0m
+
+[34m[V][2026-12-24 01:32:05](coreModule) run-before-service[0m
+
+[35m[D][2026-12-24 01:32:05](background-service) Starting[0m
+
+[34m[V][2026-12-24 01:32:05](kernel) load[0m
+
+[L][2026-12-24 01:32:05](dbcore) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbcore) no init[0m
+
+[35m[D][2026-12-24 01:32:05](cache-inMemCache-core) Init cache:cache-inMemCache-core[0m
+
+[34m[V][2026-12-24 01:32:05](coreModule) run-before-service[0m
+
+[35m[D][2026-12-24 01:32:05](background-service) Starting[0m
+
+[35m[D][2026-12-24 01:32:05](BR:bridgeModule =&gt; testModule) connected[0m
+
+[35m[D][2026-12-24 01:32:05](testModuleModule) FirstTHIS[0m
+[35m[D][2026-12-24 01:32:05](testModuleModule) triggerBundleInit[0m
+
+[34m[V][2026-12-24 01:32:05](kernel) load[0m
+
+[35m[D][2026-12-24 01:32:05](testModuleModule) triggerBundleInit[0m
+
+[L][2026-12-24 01:32:05](dbtestModule) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbtestModule) no init[0m
+
+[35m[D][2026-12-24 01:32:05](cache-inMemCache-testModule) Init cache:cache-inMemCache-testModule[0m
+
+[35m[D][2026-12-24 01:32:05](test-action) register[0m
+[34m[V][2026-12-24 01:32:05](testModuleModule) run-before-service[0m
+
+[35m[D][2026-12-24 01:32:05](background-service) Starting[0m
+
+[34m[V][2026-12-24 01:32:05](background-service) RUNNING[0m
+[34m[V][2026-12-24 01:32:05](background-service) run[0m
+
+[34m[V][2026-12-24 01:32:05](background-service) RUNNING[0m
+[34m[V][2026-12-24 01:32:05](background-service) run[0m
+
+[34m[V][2026-12-24 01:32:05](background-service) RUNNING[0m
+[34m[V][2026-12-24 01:32:05](background-service) run[0m
+
+[35m[D][2026-12-24 01:32:06](bridgeModuleModule) LaterTHIS[0m
+
+[34m[V][2026-12-24 01:32:06](bridgeModuleModule) run-before-service[0m
+
+[34m[V][2026-12-24 01:32:06](testModuleModule) run-startup[0m
+[34m[V][2026-12-24 01:32:06](bridgeModuleModule) run-startup[0m
+
+[34m[V][2026-12-24 01:32:06](coreModule) run-startup[0m
+
+[34m[V][2026-12-24 01:32:06](coreModule) run-startup[0m
+
+[32m[I][2026-12-24 01:32:06](ex-test) Starting[0m
+
+[34m[V][2026-12-24 01:32:06](coreModule) run-final[0m
+
+[34m[V][2026-12-24 01:32:06](coreModule) run-final[0m
+
+[34m[V][2026-12-24 01:32:06](testModuleModule) run-final[0m
+
+[34m[V][2026-12-24 01:32:06](bridgeModuleModule) run-final[0m
+
+[34m[V][2026-12-24 01:32:06](kernel) start[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="start &gt; Clean start &gt; kernel info" time="0.000249925">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="start &gt; Clean start &gt; kernel folder" time="0.000220251">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; kernel extend &gt; getChild empty" time="0.000922154">
+            <system-out>
+[31m[E][2026-12-24 01:32:06](kernel) G-ERR:,Module invaldimodname not found[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; kernel extend &gt; getOffline" time="0.000168302">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; kernel extend &gt; getAppCode" time="0.000591568">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; kernel extend &gt; getActionList" time="0.000092128">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; kernel extend &gt; getServiceList" time="0.000078829">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(kernel): &gt; log" time="0.000134702">
+            <system-out>
+[L][2026-12-24 01:32:06](kernel) log
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(kernel): &gt; debug" time="0.000159369">
+            <system-out>
+[35m[D][2026-12-24 01:32:06](kernel) debug[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(kernel): &gt; warn" time="0.00016677">
+            <system-out>
+[43m[30m[W][2026-12-24 01:32:06](kernel) warn[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(kernel): &gt; error" time="0.000121572">
+            <system-out>
+[31m[E][2026-12-24 01:32:06](kernel) error[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(kernel): &gt; verbose" time="0.000122073">
+            <system-out>
+[34m[V][2026-12-24 01:32:06](kernel) verbose[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(kernel): &gt; lError" time="0.000123565">
+            <system-out>
+[31m[E][2026-12-24 01:32:06](kernel) G-ERR:,TestError[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(kernel): &gt; log - object" time="0.00011338">
+            <system-out>
+[L][2026-12-24 01:32:06](kernel) [object Object],[object Object]
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(kernel): &gt; log - object" time="0.000096595">
+            <system-out>
+[L][2026-12-24 01:32:06](kernel) [{&quot;test&quot;:&quot;test&quot;},{&quot;test&quot;:&quot;test&quot;}]
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(module): &gt; log" time="0.000224948">
+            <system-out>
+[L][2026-12-24 01:32:06](coreModule) [&quot;log&quot;]
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(module): &gt; debug" time="0.000109525">
+            <system-out>
+[35m[D][2026-12-24 01:32:06](coreModule) [&quot;debug&quot;][0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(module): &gt; warn" time="0.000084707">
+            <system-out>
+[43m[30m[W][2026-12-24 01:32:06](coreModule) [&quot;warn&quot;][0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(module): &gt; error" time="0.000079038">
+            <system-out>
+[31m[E][2026-12-24 01:32:06](coreModule) [&quot;error&quot;][0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(module): &gt; verbose" time="0.000076675">
+            <system-out>
+[34m[V][2026-12-24 01:32:06](coreModule) [&quot;verbose&quot;][0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(module): &gt; lError" time="0.000127762">
+            <system-out>
+[31m[E][2026-12-24 01:32:06](coreModule) [&quot;G-ERR:&quot;,&quot;TestError&quot;][0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(module): &gt; log - object" time="0.000115233">
+            <system-out>
+[L][2026-12-24 01:32:06](coreModule) [object Object],[object Object]
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Default logger:(module): &gt; log - object" time="0.000100511">
+            <system-out>
+[L][2026-12-24 01:32:06](coreModule) [{&quot;test&quot;:&quot;test&quot;},{&quot;test&quot;:&quot;test&quot;}]
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; DevMode &gt; switch" time="0.000170836">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (testModule): &gt; exist" time="0.000099169">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (testModule): &gt; hasPresenter" time="0.000149835">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (testModule): &gt; hasDb" time="0.000132319">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (testModule): &gt; hasCache" time="0.0001328">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (testModule): &gt; hasClient" time="0.000153991">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (testModule): &gt; hasServiceList" time="0.000553862">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (testModule): &gt; test_trigger" time="0.000233079">
+            <system-out>
+[L][2026-12-24 01:32:06](test_trigger) [&quot;TestTriggerService triggered with payload:&quot;,null]
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (testModule): &gt; hasBridges" time="0.000179259">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (testModule): &gt; Bridge: (null):" time="0.000267071">
+            <system-out>
+[31m[E][2026-12-24 01:32:06](testModuleModule) [&quot;G-ERR:&quot;,&quot;no bridge module found: modnotexist&quot;][0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (bridgeModule): &gt; exist" time="0.000068823">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (bridgeModule): &gt; hasPresenter" time="0.000488974">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (bridgeModule): &gt; hasDb" time="0.000202044">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (bridgeModule): &gt; hasCache" time="0.00008715">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (bridgeModule): &gt; hasClient" time="0.000056285">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (bridgeModule): &gt; hasServiceList" time="0.0000867">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (bridgeModule): &gt; test_trigger" time="0.000122464">
+            <system-out>
+[L][2026-12-24 01:32:06](test_trigger) [&quot;TestTriggerService triggered with payload:&quot;,null]
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (bridgeModule): &gt; hasBridges" time="0.000141903">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Module: (bridgeModule): &gt; Bridge: (testModule):" time="0.000135744">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Cache &gt; set" time="0.000291427">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Cache &gt; exist" time="0.000113591">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Cache &gt; get" time="0.00011957">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Cache &gt; del" time="0.000071928">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Crypto &gt; encrypt/decrypt" time="0.000661724">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Crypto &gt; seeded hash" time="0.001683827">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Crypto &gt; token gen" time="0.000589134">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Crypto &gt; keystore" time="0.000800571">
+            <system-out>
+[34m[V][2026-12-24 01:32:06](dbcore) [&quot;no dependents&quot;,&quot;g_key&quot;][0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Service &gt; test tates" time="0.000200591">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; Service &gt; loop service cycle" time="2.005736043">
+            <system-out>
+[34m[V][2026-12-24 01:32:06](hello) [&quot;RUNNING&quot;][0m
+
+[35m[D][2026-12-24 01:32:06](hello) [&quot;try to stop service&quot;][0m
+
+[35m[D][2026-12-24 01:32:08](hello) [&quot;Service Exit&quot;][0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreLogger &gt; getLogLevelFromString - all valid levels" time="0.00024954">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreLogger &gt; getLogLevelFromString - unknown level throws" time="0.000152248">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreLogger &gt; constructor with logLevel string" time="0.000074706">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreLogger &gt; setLogLevel with string" time="0.000041234">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreLogger &gt; setLogLevel with numeric LogLevel" time="0.000031589">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreLogger &gt; isOnLevel" time="0.000086185">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreLogger &gt; setNoColor disables ANSI codes in output" time="0.000299869">
+            <system-out>
+[E][2026-12-24 01:32:08](ch) msg
+[W][2026-12-24 01:32:08](ch) msg
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreLogger &gt; setPrintTimestamp false omits timestamp" time="0.000243641">
+            <system-out>
+[L](ch) msg
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreLogger &gt; printObject=true with primitive arg hits non-object branch" time="0.000222187">
+            <system-out>
+[L][2026-12-24 01:32:08](ch) [&quot;primitive string arg&quot;,42]
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreLogChannel &gt; constructor with CoreLogger instance sets logger directly" time="0.000118355">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreLogChannel &gt; constructor with null sets logger to null" time="0.000069038">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreCryptoClient &gt; fromPW derives a 32-char key" time="0.000240065">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreCryptoClient &gt; constructor with invalid key length throws" time="0.000300971">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreCryptoClient &gt; isValid returns true for valid 32-char key" time="0.000112085">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreCryptoClient &gt; getUUID generates a valid UUID string" time="0.000199041">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreCryptoClient &gt; timeSavePWValidation - equal strings returns true" time="0.000079885">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreCryptoClient &gt; timeSavePWValidation - same length but different returns false" time="0.000071461">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreCryptoClient &gt; timeSavePWValidation - different lengths returns false" time="0.000040002">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreCryptoClient &gt; keyStoreLoad with non-existent id returns null" time="0.000086836">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="core &gt; CoreCryptoClient &gt; clientFromPW returns a client" time="0.000223199">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Database &gt; get version" time="0.00012159">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Database &gt; config test" time="0.000165318">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; TestDatabase &gt; get version" time="0.000415089">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; TestDatabase &gt; isConnected" time="0.000082649">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; TestDatabase &gt; test entity" time="0.000436112">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; TestDatabase &gt; manual update" time="0.00441268">
+            <system-out>
+[35m[D][2026-12-24 01:32:08](dbtestModule) [&quot;0-&gt;1&quot;][0m
+
+[32m[I][2026-12-24 01:32:08](dbtestModule) [&quot;Update DB from 0 to 1 successful&quot;][0m
+
+[35m[D][2026-12-24 01:32:08](dbtestModule) [&quot;1-&gt;2&quot;][0m
+
+[32m[I][2026-12-24 01:32:08](dbtestModule) [&quot;Update DB from 1 to 2 successful&quot;][0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; get wrapper class" time="0.000331799">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; create new" time="0.001303548">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; create new - failing" time="0.002694784">
+            <system-out>
+[31m[E][2026-12-24 01:32:08](dbtestModule) [&quot;G-ERR:&quot;,&quot;validation failed for test_entity create\nInvalid Fields:e_id&quot;][0m
+
+            </system-out>
+            <system-err>
+Promise returned by `expect(actual).rejects.toThrow()` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in the next Vitest major. Please remember to await the assertion.
+    at /home/runner/work/bundle-sqlight/bundle-sqlight/node_modules/@grandlinex/core/dist/dev/index.mjs:671:8
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; create new 2" time="0.001283907">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; create new 3" time="0.001169889">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; create new 4" time="0.001086759">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; create new 5" time="0.001117027">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; get by id" time="0.000318979">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search id" time="0.000514434">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search fk id" time="0.000304486">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search bob" time="0.000205051">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search multi 01" time="0.000200403">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search multi 02" time="0.00021732">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search multi 03" time="0.000190368">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search bob like" time="0.000275991">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search les age" time="0.000192521">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search greater age" time="0.000181214">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search multiple" time="0.000177378">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search in" time="0.000246736">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search notIn" time="0.000209798">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search between" time="0.000177077">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search isNull" time="0.00018548">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search isNotNull" time="0.000160932">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search startsWith" time="0.000180102">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search endsWith" time="0.000195385">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; listing search bob check date" time="0.000187453">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; find entity by id" time="0.000203177">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; update" time="0.001355109">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; update-bulk" time="0.001510592">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; count all" time="0.00022407">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; count with search" time="0.000171138">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; exists - true" time="0.000164627">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; exists - false" time="0.000168424">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; upsert - update existing" time="0.002131052">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; upsert - create new" time="0.00201449">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; findOrCreate - existing" time="0.000280749">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; findOrCreate - new" time="0.002053211">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; delete-bulk" time="0.001250115">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; delete" time="0.003052914">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(noCache): &gt; full validation" time="0.000164698">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; get wrapper class" time="0.000200964">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; create new" time="0.001032023">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; create new - failing" time="0.000560776">
+            <system-out>
+[31m[E][2026-12-24 01:32:08](dbtestModule) [&quot;G-ERR:&quot;,&quot;validation failed for test_entity create\nInvalid Fields:e_id&quot;][0m
+
+            </system-out>
+            <system-err>
+Promise returned by `expect(actual).rejects.toThrow()` was not awaited. Vitest currently auto-awaits hanging assertions at the end of the test, but this will cause the test to fail in the next Vitest major. Please remember to await the assertion.
+    at /home/runner/work/bundle-sqlight/bundle-sqlight/node_modules/@grandlinex/core/dist/dev/index.mjs:671:8
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; create new 2" time="0.001122795">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; create new 3" time="0.001070964">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; create new 4" time="0.000994555">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; create new 5" time="0.000986622">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; get by id" time="0.000192281">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search id" time="0.000139358">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search fk id" time="0.000119477">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search bob" time="0.000111284">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search multi 01" time="0.000119637">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search multi 02" time="0.000113096">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search multi 03" time="0.000278906">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search bob like" time="0.00017281">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search les age" time="0.000122802">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search greater age" time="0.000107448">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search multiple" time="0.000130975">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search in" time="0.000233535">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search notIn" time="0.00017897">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search between" time="0.00012829">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search isNull" time="0.000112185">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search isNotNull" time="0.000099946">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search startsWith" time="0.000118275">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search endsWith" time="0.000109411">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; listing search bob check date" time="0.000194274">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; find entity by id" time="0.000161182">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; update" time="0.001205845">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; update-bulk" time="0.001268293">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; count all" time="0.000093095">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; count with search" time="0.000083972">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; exists - true" time="0.000098744">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; exists - false" time="0.000119637">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; upsert - update existing" time="0.001872548">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; upsert - create new" time="0.002127567">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; findOrCreate - existing" time="0.000171949">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; findOrCreate - new" time="0.002058258">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; delete-bulk" time="0.001155417">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; delete" time="0.003052052">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Entity :(withCache): &gt; full validation" time="0.000095199">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(noCache): &gt; get wrapper class" time="0.000259706">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(noCache): &gt; create new" time="0.194020407">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(noCache): &gt; listing search id limit 0" time="0.000344769">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(noCache): &gt; listing search id limit 1" time="0.000248719">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(noCache): &gt; listing search id limit 2" time="0.000238412">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(noCache): &gt; test offset" time="0.000246596">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(noCache): &gt; listing search id limit ASC DESC" time="0.000312979">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(noCache): &gt; delete" time="0.085488023">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(withCache): &gt; get wrapper class" time="0.000134791">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(withCache): &gt; create new" time="0.133129181">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(withCache): &gt; listing search id limit 0" time="0.000201084">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(withCache): &gt; listing search id limit 1" time="0.000166451">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(withCache): &gt; listing search id limit 2" time="0.000146699">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(withCache): &gt; test offset" time="0.000135091">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(withCache): &gt; listing search id limit ASC DESC" time="0.000181363">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; Bulk Entity :(withCache): &gt; delete" time="0.083191863">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; prepare" time="0.000131816">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; getCurrenDBVersion" time="0.000145106">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; isConnected" time="0.000075348">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; execScripts" time="0.000075157">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; queryScript" time="0.000336406">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; setConfig, getConfig, configExist, removeConfig" time="0.00218115">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; getRawDBObject" time="0.000096991">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; getEntityWrapper" time="0.000041194">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; getConfigStore via CoreElement" time="0.000041024">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; getCClient via CoreElement" time="0.000033823">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; createEntity and getEntityById" time="0.001150028">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; getEntityBulkById" time="0.001238967">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; updateEntity" time="0.0010745">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; updateBulkEntity" time="0.003737423">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; getEntityList" time="0.000156665">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; findEntity" time="0.000138427">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; countEntity" time="0.000097092">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; initEntity" time="0.002984586">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; deleteEntityById" time="0.001103104">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; deleteEntityBulkById" time="0.001085998">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; countEntity - after" time="0.000136494">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; getCache" time="0.000073064">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; populateMany with empty array returns []" time="0.000145597">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBPrefab delegating methods &gt; populate - field without foreignKey throws" time="0.000450454">
+            <system-out>
+[31m[E][2026-12-24 01:32:09](dbtestModule) [&quot;G-ERR:&quot;,&quot;No foreignKey relation metadata found for field \&quot;name\&quot;&quot;][0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBCon error paths &gt; getEntityWrapper - unknown entity throws" time="0.000221887">
+            <system-out>
+[31m[E][2026-12-24 01:32:09](dbcore) [&quot;G-ERR:&quot;,&quot;Entity not registered: __NoSuchEntity__&quot;][0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBCon error paths &gt; setUpdateChain - empty args logs and returns" time="0.000252635">
+            <system-out>
+[31m[E][2026-12-24 01:32:09](dbcore) [&quot;No element in update chain&quot;][0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; CoreDBCon error paths &gt; registerEntity - invalid entity (no @Entity decorator) throws" time="0.00028745">
+            <system-out>
+[31m[E][2026-12-24 01:32:09](dbtestModule) [&quot;Invalid Entity: BadEntity&quot;][0m
+[31m[E][2026-12-24 01:32:09](dbtestModule) [&quot;G-ERR:&quot;,&quot;Invalid Entity&quot;][0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; DBEdgeCase edge cases &gt; runScripts returns empty array" time="0.000125025">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; DBEdgeCase edge cases &gt; aFilter modes via getEntityList &gt; not mode excludes matching value" time="0.000267037">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; DBEdgeCase edge cases &gt; aFilter modes via getEntityList &gt; updateEntity - entity not found throws" time="0.000222589">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; DBEdgeCase edge cases &gt; aFilter modes via getEntityList &gt; countEntity without search returns total" time="0.00010825">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="dbcon &gt; DBEdgeCase edge cases &gt; aFilter modes via getEntityList &gt; getEntityList with offset beyond length returns []" time="0.000218141">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="end &gt; ShutDown &gt; exit kernel" time="2.001624561">
+            <system-out>
+[34m[V][2026-12-24 01:32:09](kernel) [&quot;stop&quot;][0m
+
+[32m[I][2026-12-24 01:32:09](ex-test) [&quot;Stop&quot;][0m
+
+[35m[D][2026-12-24 01:32:09](background-service) [&quot;try to stop service&quot;][0m
+
+[35m[D][2026-12-24 01:32:09](background-service) [&quot;Service Exit&quot;][0m
+
+[35m[D][2026-12-24 01:32:09](cache-inMemCache-testModule) [&quot;Clear cache:cache-inMemCache-testModule&quot;][0m
+
+[35m[D][2026-12-24 01:32:10](background-service) [&quot;try to stop service&quot;][0m
+[35m[D][2026-12-24 01:32:10](hello) [&quot;try to stop service&quot;][0m
+[35m[D][2026-12-24 01:32:10](background-service) [&quot;Service Exit&quot;][0m
+[35m[D][2026-12-24 01:32:10](hello) [&quot;Service Exit&quot;][0m
+
+[35m[D][2026-12-24 01:32:10](cache-inMemCache-core) [&quot;Clear cache:cache-inMemCache-core&quot;][0m
+
+[35m[D][2026-12-24 01:32:10](background-service) [&quot;try to stop service&quot;][0m
+
+[35m[D][2026-12-24 01:32:10](background-service) [&quot;Service Exit&quot;][0m
+
+[35m[D][2026-12-24 01:32:10](cache-inMemCache-core) [&quot;Clear cache:cache-inMemCache-core&quot;][0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="end &gt; ShutDown &gt; cleanup" time="0.001014792">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="orm &gt; annotation &gt; entity props" time="0.000156276">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="orm &gt; annotation &gt; entity props empty" time="0.000059941">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="orm &gt; annotation &gt; instance test" time="0.000054192">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="orm &gt; annotation &gt; util test" time="0.000032509">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="orm &gt; annotation &gt; e_id is primary key" time="0.000057226">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="orm &gt; annotation &gt; name is valid" time="0.000085399">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="orm &gt; annotation &gt; detect key not a column" time="0.000043656">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="orm &gt; annotation &gt; simple data type" time="0.000122015">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="orm &gt; annotation &gt; detect primaryKeyNull" time="0.000062014">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="orm &gt; annotation &gt; detect invalidKey" time="0.000068534">
+        </testcase>
+        <testcase classname="src/tests/core.test.ts" name="orm &gt; annotation &gt; full validation" time="0.000043906">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/fixes.test.ts" timestamp="2026-12-24T01:32:11.094Z" hostname="runnervmee2he" tests="5" failures="0" errors="0" skipped="0" time="0.047760918">
+        <testcase classname="src/tests/fixes.test.ts" name="updateObjectBulk throws if the database refuses the change" time="0.022202853">
+            <system-out>
+[L][2026-12-24 01:32:05](dbfixes) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbfixes) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/fixes.test.ts" name="search with an empty list" time="0.006731934">
+            <system-out>
+[L][2026-12-24 01:32:05](dbfixes) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbfixes) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/fixes.test.ts" name="a start that failed halfway is repeated from the beginning" time="0.004845407">
+            <system-out>
+[L][2026-12-24 01:32:05](dbhalf) Create new Database
+
+[L][2026-12-24 01:32:05](dbhalf) Create new Database
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/fixes.test.ts" name="a value with a quote can be stored in the config" time="0.005563019">
+            <system-out>
+[L][2026-12-24 01:32:05](dbfixes) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbfixes) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/fixes.test.ts" name="a search for null finds empty fields" time="0.005453235">
+            <system-out>
+[L][2026-12-24 01:32:05](dbflags) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbflags) no init[0m
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/move.test.ts" timestamp="2026-12-24T01:32:11.095Z" hostname="runnervmee2he" tests="6" failures="0" errors="0" skipped="0" time="0.358926804">
+        <testcase classname="src/tests/move.test.ts" name="without the setting the start fails and nothing changes" time="0.054956506">
+            <system-out>
+[31m[E][2026-12-24 01:32:05](dbtask) G-ERR:,Found tables of version 3 in /tmp/glx-move-5okEIU/db-upb3Uj/shop.db. Back up the database, then start once with DB_MOVE_TO_PREFIX=true to move them to main.task_*[0m
+
+[31m[E][2026-12-24 01:32:05](dbshop) G-ERR:,Found tables of version 3 in /tmp/glx-move-5okEIU/db-upb3Uj/shop.db. Back up the database, then start once with DB_MOVE_TO_PREFIX=true to move them to main.shop_*[0m
+
+[31m[E][2026-12-24 01:32:05](dbtask) G-ERR:,Found tables of version 3 in /tmp/glx-move-5okEIU/db-upb3Uj/task.db. Back up the database, then start once with DB_MOVE_TO_PREFIX=true to move them to main.task_*[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/move.test.ts" name="moves everything to shop" time="0.097284965">
+            <system-out>
+[L][2026-12-24 01:32:05](dbtask) Rename /tmp/glx-move-5okEIU/db-ICsHMY/shop.db to /tmp/glx-move-5okEIU/db-ICsHMY/shop.v3.db
+
+[L][2026-12-24 01:32:05](dbtask) Move tables from /tmp/glx-move-5okEIU/db-ICsHMY/task.db to main.task_*
+
+[L][2026-12-24 01:32:05](dbshop) Move tables from /tmp/glx-move-5okEIU/db-ICsHMY/shop.v3.db to main.shop_*
+
+[L][2026-12-24 01:32:05](dbtask) Copied table config from /tmp/glx-move-5okEIU/db-ICsHMY/task.db to task_config
+[L][2026-12-24 01:32:05](dbtask) Copied table board from /tmp/glx-move-5okEIU/db-ICsHMY/task.db to task_board
+[L][2026-12-24 01:32:05](dbtask) Copied table card from /tmp/glx-move-5okEIU/db-ICsHMY/task.db to task_card
+[L][2026-12-24 01:32:05](dbtask) Copied table log from /tmp/glx-move-5okEIU/db-ICsHMY/task.db to task_log
+[L][2026-12-24 01:32:05](dbtask) Copied view names from /tmp/glx-move-5okEIU/db-ICsHMY/task.db to task_names
+[L][2026-12-24 01:32:05](dbtask) Copied view upper_names from /tmp/glx-move-5okEIU/db-ICsHMY/task.db to task_upper_names
+
+[L][2026-12-24 01:32:05](dbshop) Copied table config from /tmp/glx-move-5okEIU/db-ICsHMY/shop.v3.db to shop_config
+[L][2026-12-24 01:32:05](dbshop) Copied table member from /tmp/glx-move-5okEIU/db-ICsHMY/shop.v3.db to shop_member
+
+[32m[I][2026-12-24 01:32:05](dbtask) Update DB from 1 to 2 successful[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/move.test.ts" name="moves everything to shop" time="0.061363738">
+            <system-out>
+[L][2026-12-24 01:32:05](dbshop) Rename /tmp/glx-move-5okEIU/db-qJOtg4/shop.db to /tmp/glx-move-5okEIU/db-qJOtg4/shop.v3.db
+
+[L][2026-12-24 01:32:05](dbshop) Move tables from /tmp/glx-move-5okEIU/db-qJOtg4/shop.v3.db to main.shop_*
+
+[L][2026-12-24 01:32:05](dbtask) Move tables from /tmp/glx-move-5okEIU/db-qJOtg4/task.db to main.task_*
+
+[L][2026-12-24 01:32:05](dbshop) Copied table config from /tmp/glx-move-5okEIU/db-qJOtg4/shop.v3.db to shop_config
+[L][2026-12-24 01:32:05](dbshop) Copied table member from /tmp/glx-move-5okEIU/db-qJOtg4/shop.v3.db to shop_member
+
+[L][2026-12-24 01:32:05](dbtask) Copied table config from /tmp/glx-move-5okEIU/db-qJOtg4/task.db to task_config
+[L][2026-12-24 01:32:05](dbtask) Copied table board from /tmp/glx-move-5okEIU/db-qJOtg4/task.db to task_board
+[L][2026-12-24 01:32:05](dbtask) Copied table card from /tmp/glx-move-5okEIU/db-qJOtg4/task.db to task_card
+[L][2026-12-24 01:32:05](dbtask) Copied table log from /tmp/glx-move-5okEIU/db-qJOtg4/task.db to task_log
+[L][2026-12-24 01:32:05](dbtask) Copied view names from /tmp/glx-move-5okEIU/db-qJOtg4/task.db to task_names
+[L][2026-12-24 01:32:05](dbtask) Copied view upper_names from /tmp/glx-move-5okEIU/db-qJOtg4/task.db to task_upper_names
+
+[32m[I][2026-12-24 01:32:05](dbtask) Update DB from 1 to 2 successful[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/move.test.ts" name="moves everything to My-App" time="0.050114314">
+            <system-out>
+[L][2026-12-24 01:32:05](dbtask) Move tables from /tmp/glx-move-5okEIU/db-AkAGyW/task.db to main.task_*
+
+[L][2026-12-24 01:32:05](dbshop) Move tables from /tmp/glx-move-5okEIU/db-AkAGyW/shop.db to main.shop_*
+
+[L][2026-12-24 01:32:05](dbtask) Copied table config from /tmp/glx-move-5okEIU/db-AkAGyW/task.db to task_config
+[L][2026-12-24 01:32:05](dbtask) Copied table board from /tmp/glx-move-5okEIU/db-AkAGyW/task.db to task_board
+[L][2026-12-24 01:32:05](dbtask) Copied table card from /tmp/glx-move-5okEIU/db-AkAGyW/task.db to task_card
+[L][2026-12-24 01:32:05](dbtask) Copied table log from /tmp/glx-move-5okEIU/db-AkAGyW/task.db to task_log
+[L][2026-12-24 01:32:05](dbtask) Copied view names from /tmp/glx-move-5okEIU/db-AkAGyW/task.db to task_names
+[L][2026-12-24 01:32:05](dbtask) Copied view upper_names from /tmp/glx-move-5okEIU/db-AkAGyW/task.db to task_upper_names
+
+[L][2026-12-24 01:32:05](dbshop) Copied table config from /tmp/glx-move-5okEIU/db-AkAGyW/shop.db to shop_config
+[L][2026-12-24 01:32:05](dbshop) Copied table member from /tmp/glx-move-5okEIU/db-AkAGyW/shop.db to shop_member
+
+[32m[I][2026-12-24 01:32:05](dbtask) Update DB from 1 to 2 successful[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/move.test.ts" name="an error in between leaves no half database" time="0.043876593">
+            <system-out>
+[L][2026-12-24 01:32:05](dbtask) Move tables from /tmp/glx-move-5okEIU/db-n37yD0/task.db to main.task_*
+
+[L][2026-12-24 01:32:05](dbtask) Move tables from /tmp/glx-move-5okEIU/db-n37yD0/task.db to main.task_*
+
+[L][2026-12-24 01:32:05](dbtask) Copied table config from /tmp/glx-move-5okEIU/db-n37yD0/task.db to task_config
+[L][2026-12-24 01:32:05](dbtask) Copied table board from /tmp/glx-move-5okEIU/db-n37yD0/task.db to task_board
+[L][2026-12-24 01:32:05](dbtask) Copied table card from /tmp/glx-move-5okEIU/db-n37yD0/task.db to task_card
+[L][2026-12-24 01:32:05](dbtask) Copied table log from /tmp/glx-move-5okEIU/db-n37yD0/task.db to task_log
+[L][2026-12-24 01:32:05](dbtask) Copied view names from /tmp/glx-move-5okEIU/db-n37yD0/task.db to task_names
+[L][2026-12-24 01:32:05](dbtask) Copied view upper_names from /tmp/glx-move-5okEIU/db-n37yD0/task.db to task_upper_names
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/move.test.ts" name="modules share a file, and the last one closes it" time="0.042403701">
+            <system-out>
+[L][2026-12-24 01:32:05](dba) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dba) no init[0m
+
+[L][2026-12-24 01:32:05](dbb) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbb) no init[0m
+
+[31m[E][2026-12-24 01:32:05](dbc) G-ERR:,The modules b and c both use bee. Set another prefix[0m
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/schema.test.ts" timestamp="2026-12-24T01:32:11.096Z" hostname="runnervmee2he" tests="6" failures="0" errors="0" skipped="0" time="0.097009997">
+        <testcase classname="src/tests/schema.test.ts" name="building a table again keeps the rows, views and triggers" time="0.044278065">
+            <system-out>
+[L][2026-12-24 01:32:05](dbm) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbm) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/schema.test.ts" name="a normal transaction refuses it" time="0.00825535">
+            <system-out>
+[L][2026-12-24 01:32:05](dbm) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbm) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/schema.test.ts" name="an update cannot leave rows without a target" time="0.007182099">
+            <system-out>
+[L][2026-12-24 01:32:05](dbm) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbm) no init[0m
+
+[31m[E][2026-12-24 01:32:05](dbm) G-ERR:,Rows refer to others that do not exist: m_child -&gt; m_parent[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/schema.test.ts" name="foreign keys stay on for everything around an update" time="0.015111551">
+            <system-out>
+[L][2026-12-24 01:32:05](dbm) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbm) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/schema.test.ts" name="a table with parts that would get lost is not built again" time="0.012095373">
+            <system-out>
+[L][2026-12-24 01:32:05](dbm) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbm) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/schema.test.ts" name="checks are read from the text of the table" time="0.006328158">
+            <system-out>
+[L][2026-12-24 01:32:05](dbm) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbm) no init[0m
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/transaction.test.ts" timestamp="2026-12-24T01:32:11.097Z" hostname="runnervmee2he" tests="83" failures="0" errors="0" skipped="0" time="1.595802906">
+        <testcase classname="src/tests/transaction.test.ts" name="transactions &gt; saves everything and returns the result" time="0.005512663">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="transactions &gt; undoes everything after an error and passes it on" time="0.002757218">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="transactions &gt; allows calls at the same time" time="0.002477629">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="transactions &gt; others do not see changes that are not saved" time="0.022150875">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="transactions &gt; does not undo the changes of others" time="0.022236954">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="transactions &gt; several at the same time" time="0.035672959">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="transactions &gt; a nested one only undoes its own changes" time="0.001992861">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="transactions &gt; nested ones at the same time" time="0.006154857">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="transactions &gt; a failed query can be caught in a nested one" time="0.002181485">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="transactions &gt; a timer that outlives it continues without it" time="0.001483046">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="transactions &gt; the cache keeps the old state until the end" time="0.011578181">
+            <system-out>
+[L][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_2) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_2) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="start and updates &gt; a failed update leaves nothing behind and can be repeated" time="0.008357102">
+            <system-out>
+[L][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_3) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_3) no init[0m
+
+[31m[E][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_3) G-ERR:,Updating DB from 0 to 1 failed[0m
+
+[32m[I][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_3) Update DB from 0 to 1 successful[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="start and updates &gt; a part with a name runs once" time="0.00728575">
+            <system-out>
+[L][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_4) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_4) no init[0m
+
+[31m[E][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_4) G-ERR:,Updating DB from 0 to 1 failed[0m
+
+[32m[I][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_4) Update DB from 0 to 1 successful[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="start and updates &gt; an update can do without a transaction" time="0.004874496">
+            <system-out>
+[L][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_5) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_5) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="start and updates &gt; a failed prefab is created again with the next start" time="0.003645812">
+            <system-out>
+[L][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_6) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_6) no init[0m
+
+[L][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_6) Create new Database
+
+[35m[D][2026-12-24 01:32:05](dbtx_2291_my0vzbd8_6) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="order, limit and offset &gt; valid values work" time="0.00075284">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="order, limit and offset &gt; invalid values are refused: {&quot;order&quot;:[{&quot;key&quot;:&quot;(SELECT 1)&quot;,&quot;order&quot;:&quot;ASC&quot;}]}" time="0.000219129">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="order, limit and offset &gt; invalid values are refused: {&quot;order&quot;:[{&quot;key&quot;:&quot;name&quot;,&quot;order&quot;:&quot;ASC, (SELECT 1)&quot;}]}" time="0.000151217">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="order, limit and offset &gt; invalid values are refused: {&quot;order&quot;:[{&quot;key&quot;:&quot;missing&quot;,&quot;order&quot;:&quot;ASC&quot;}]}" time="0.000077036">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="order, limit and offset &gt; invalid values are refused: {&quot;limit&quot;:&quot;1 + 1&quot;}" time="0.000065358">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="order, limit and offset &gt; invalid values are refused: {&quot;limit&quot;:1.5}" time="0.000063926">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="order, limit and offset &gt; invalid values are refused: {&quot;limit&quot;:null}" time="0.000060531">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="order, limit and offset &gt; invalid values are refused: {&quot;limit&quot;:1,&quot;offset&quot;:&quot;(SELECT 1)&quot;}" time="0.000069714">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; search &gt; greaterOrEqual and smallerOrEqual" time="0.00055281">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; search &gt; text does not depend on the case" time="0.000214221">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; search &gt; text has no wildcards" time="0.004956509">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; search &gt; $or" time="0.000821332">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; search &gt; lists and NULL" time="0.00076653">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; search &gt; values of another entity" time="0.000514993">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; search &gt; values of the same entity, of another module and nested" time="0.000849515">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; search &gt; works with count, find and exists" time="0.000605689">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; search &gt; unknown fields are refused" time="0.000402755">
+            <system-out>
+[31m[E][2026-12-24 01:32:05](dbq_2291_my0vzbd9_t) G-ERR:,Unknown field missing in query_board[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; search &gt; NULL is last, or first with DESC" time="0.000442695">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; query &gt; joins" time="0.001280402">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; query &gt; a join with itself, with words of SQL as names" time="0.000284647">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; query &gt; a join with several fields" time="0.000385308">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; query &gt; without select it returns the first entity" time="0.000590166">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; query &gt; conditions with $or, a missing match and other queries" time="0.000660061">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; query &gt; groups" time="0.001655354">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; query &gt; numbers over all rows" time="0.000449255">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; query &gt; distinct" time="0.000307982">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; query &gt; pages" time="0.000777987">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; query &gt; a join with an entity of a module that started later" time="0.000344176">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; query &gt; mistakes are refused, by TypeScript as well" time="0.000861322">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; populate &gt; finds the entity" time="0.004355206">
+            <system-out>
+[31m[E][2026-12-24 01:32:05](dbq_2291_my0vzbd9_t) G-ERR:,boardId of query_tag does not refer to query_card[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; write &gt; createBulk" time="0.013344158">
+            <system-out>
+[31m[E][2026-12-24 01:32:05](dbq_2291_my0vzbd9_t) G-ERR:,validation failed for query_board create
+Invalid Fields:title[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; write &gt; updateWhere and deleteWhere" time="0.003878782">
+            <system-out>
+[31m[E][2026-12-24 01:32:05](dbq_2291_my0vzbd9_t) G-ERR:,No fields to update in query_board[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; write &gt; an empty search is refused: {}" time="0.000553491">
+            <system-out>
+[31m[E][2026-12-24 01:32:05](dbq_2291_my0vzbd9_t) G-ERR:,The search matches all objects of query_board, this is not allowed here[0m
+
+[31m[E][2026-12-24 01:32:05](dbq_2291_my0vzbd9_t) G-ERR:,The search matches all objects of query_board, this is not allowed here[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; write &gt; an empty search is refused: {&quot;title&quot;:[]}" time="0.000261322">
+            <system-out>
+[31m[E][2026-12-24 01:32:05](dbq_2291_my0vzbd9_t) G-ERR:,The search matches all objects of query_board, this is not allowed here[0m
+
+[31m[E][2026-12-24 01:32:05](dbq_2291_my0vzbd9_t) G-ERR:,The search matches all objects of query_board, this is not allowed here[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; write &gt; an empty search is refused: {&quot;$or&quot;:[{&quot;title&quot;:&quot;x&quot;},{}]}" time="0.000350616">
+            <system-out>
+[31m[E][2026-12-24 01:32:05](dbq_2291_my0vzbd9_t) G-ERR:,The search matches all objects of query_board, this is not allowed here[0m
+
+[31m[E][2026-12-24 01:32:05](dbq_2291_my0vzbd9_t) G-ERR:,The search matches all objects of query_board, this is not allowed here[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; write &gt; upsert" time="0.009479703">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queries &gt; write &gt; increment" time="0.008383872">
+            <system-out>
+[31m[E][2026-12-24 01:32:05](dbq_2291_my0vzbd9_t) G-ERR:,title is not a number in query_card[0m
+
+[31m[E][2026-12-24 01:32:05](dbq_2291_my0vzbd9_t) G-ERR:,Cannot add 0.5 to number[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queue &gt; works through all items in order, an error does not end it" time="0.045533799">
+            <system-out>
+[31m[E][2026-12-24 01:32:05](queue) Item 866f64fd-93a8-429a-90ff-e2492267005e failed,Error: broken[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queue &gt; never works on two items at once" time="0.121427655">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queue &gt; opens items again that were running at the end of the app" time="0.013417282">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queue &gt; stop waits for the current item and keeps the others" time="0.365884757">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queue &gt; a restart during a long item does not start it twice" time="0.31729694">
+            <system-out>
+[43m[30m[W][2026-12-24 01:32:06](queue) Still running after 10 ms, stop waiting[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queue &gt; keeps a state that was set in handle" time="0.01264662">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queue &gt; deletes finished items if wanted" time="0.014297399">
+            <system-out>
+[31m[E][2026-12-24 01:32:06](queue) Item 74f000ff-7e70-4cd6-b5b7-042f7be8e797 failed,Error: broken[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queue &gt; looks for new items on its own, also after an error" time="0.068447039">
+            <system-out>
+[31m[E][2026-12-24 01:32:06](queue) Error: no connection[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queue &gt; starts after the end of a transaction" time="0.11231599">
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="queue &gt; refuses settings that make no sense" time="0.000497757">
+            <system-out>
+[31m[E][2026-12-24 01:32:06](queue) G-ERR:,batchSize and pollTime have to be greater than 0[0m
+[31m[E][2026-12-24 01:32:06](queue) G-ERR:,batchSize and pollTime have to be greater than 0[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="constraints &gt; tables match their classes, names are fixed" time="0.009609873">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_names) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_names) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="constraints &gt; the database refuses invalid rows" time="0.007511964">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_refuse) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_refuse) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="constraints &gt; delete rules apply to the rows and to the cache" time="0.010583073">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_rules) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_rules) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="values &gt; come back as they were written" time="0.006402479">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_values) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_values) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="values &gt; numbers are not used twice" time="0.011201121">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_serial) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_serial) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="values &gt; defaults apply to SQL of your own" time="0.003377409">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_defaults) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_defaults) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="values &gt; a whole number that is not exact is an error" time="0.003342186">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_big) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_big) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="updates &gt; all changes, performed 1 times" time="0.033069682">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_all_1) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_all_1) no init[0m
+
+[32m[I][2026-12-24 01:32:06](dbsmy0vzbda_all_1) Update DB from 0 to 1 successful[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="updates &gt; all changes, performed 2 times" time="0.032477724">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_all_2) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_all_2) no init[0m
+
+[32m[I][2026-12-24 01:32:06](dbsmy0vzbda_all_2) Update DB from 0 to 1 successful[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="updates &gt; an updated table is the same as a new one" time="0.04103024">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_same) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_same) no init[0m
+
+[32m[I][2026-12-24 01:32:06](dbsmy0vzbda_same) Update DB from 0 to 1 successful[0m
+
+[L][2026-12-24 01:32:06](dbsmy0vzbda_fresh) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_fresh) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="updates &gt; a table can be created again under its old name" time="0.021558936">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_again) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_again) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="updates &gt; rows without a value stop the update, it can be repeated" time="0.012988293">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_fill) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_fill) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="updates &gt; unknown fields need a description" time="0.012767943">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_unknown) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_unknown) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="several modules &gt; refer to each other and clear the cache" time="0.01057433">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_first) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_first) no init[0m
+
+[L][2026-12-24 01:32:06](dbsmy0vzbda_second) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_second) no init[0m
+
+[31m[E][2026-12-24 01:32:06](dbsmy0vzbda_first) G-ERR:,The entity remote belongs to another database, or its module has not started yet[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="several modules &gt; have tables of their own, also with the same entity" time="0.006235538">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_one) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_one) no init[0m
+
+[L][2026-12-24 01:32:06](dbsmy0vzbda_two) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_two) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="several modules &gt; cannot use the same tables" time="0.003003117">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_clash) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_clash) no init[0m
+
+[31m[E][2026-12-24 01:32:06](dbsmy0vzbda_clash_shop) G-ERR:,The modules smy0vzbda_clash and smy0vzbda_clash_shop both use smy0vzbda_clash_shop_owner. Set another prefix[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="several modules &gt; a table name that is too long is refused" time="0.000837817">
+            <system-out>
+[31m[E][2026-12-24 01:32:06](dbsmy0vzbda_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx) G-ERR:,The table name smy0vzbda_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_config is longer than 63 characters. Set a shorter prefix[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="comparison at the start &gt; reports differences and changes nothing" time="0.013135695">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_compare) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_compare) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="comparison at the start &gt; tables of version 3 have no differences" time="0.016932964">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_three) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_three) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="comparison at the start &gt; a new database has no differences" time="0.005507577">
+            <system-out>
+[L][2026-12-24 01:32:06](dbsmy0vzbda_quiet) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbsmy0vzbda_quiet) no init[0m
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/tests/transaction.test.ts" name="disconnect waits for a running transaction" time="0.026948741">
+            <system-out>
+[L][2026-12-24 01:32:06](dbclose) Create new Database
+
+[35m[D][2026-12-24 01:32:06](dbclose) no init[0m
+
+[31m[E][2026-12-24 01:32:06](dbclose) G-ERR:,Not connected to the database[0m
+
+            </system-out>
+        </testcase>
+    </testsuite>
+</testsuites>
